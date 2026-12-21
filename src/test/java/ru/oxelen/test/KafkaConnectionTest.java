@@ -3,6 +3,7 @@ package ru.oxelen.test;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.TopicDescription;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaAdmin;
@@ -18,10 +19,9 @@ import static ru.oxelen.kafkatest.config.Topics.*;
 public class KafkaConnectionTest extends BaseTest {
     @Autowired
     private KafkaAdmin kafkaAdmin;
-    @Autowired
-    private KafkaTemplate<String, OrderEvent> kafkaTemplate;
 
     @Test
+    @DisplayName("Тест соединения Kafka")
     public void testKafkaConnection() {
         Assertions.assertTrue(kafka.isRunning());
 
@@ -29,7 +29,8 @@ public class KafkaConnectionTest extends BaseTest {
     }
 
     @Test
-    public void kafkaTopicsShouldExist() throws Exception {
+    @DisplayName("Тест наличия топиков")
+    public void kafkaTopicsShouldExist() {
         Map<String, TopicDescription> topics =
                 kafkaAdmin.describeTopics(
                         ORDERS_CREATED,

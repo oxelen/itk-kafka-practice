@@ -11,7 +11,6 @@ import org.testcontainers.kafka.ConfluentKafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 import ru.oxelen.kafkatest.KafkaApplication;
 
-@Testcontainers
 @SpringBootTest(
         classes =  KafkaApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.NONE
@@ -19,10 +18,13 @@ import ru.oxelen.kafkatest.KafkaApplication;
 @ExtendWith(SpringExtension.class)
 public abstract class BaseTest {
 
-    @Container
     protected static final ConfluentKafkaContainer kafka = new ConfluentKafkaContainer(
             DockerImageName.parse("confluentinc/cp-kafka:7.8.0")
     );
+
+    static {
+        kafka.start();
+    }
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {

@@ -1,0 +1,6 @@
+Test Case,Amount,Expected status
+TC-01. Valid amount,1000.00,ACCEPTED
+TC-02. Valid amount near the border ,0.01,ACCEPTED
+TC-03. Invalid amount zero,0.00,REJECTED
+TC-04. Invalid amount near the border,-0.01,REJECTED
+TC-05. Invalid amount,-1000.00,REJECTED
