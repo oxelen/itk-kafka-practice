@@ -5,14 +5,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.kafka.ConfluentKafkaContainer;
 import org.testcontainers.utility.DockerImageName;
 import ru.oxelen.kafkatest.KafkaApplication;
 
 @SpringBootTest(
-        classes =  KafkaApplication.class,
+        classes = KafkaApplication.class,
         webEnvironment = SpringBootTest.WebEnvironment.NONE
 )
 @ExtendWith(SpringExtension.class)

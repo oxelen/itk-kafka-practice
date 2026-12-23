@@ -21,7 +21,7 @@ public class OrderConsumer {
 
     @KafkaListener(topics = ORDERS_CREATED)
     public void consume(OrderEvent orderEvent) {
-      log.info("Received order event {}", orderEvent);
+        log.info("Received order event {}", orderEvent);
 
         OrderResult result = orderService.process(orderEvent);
         kafkaTemplate.send(ORDERS_PROCESSED, result);

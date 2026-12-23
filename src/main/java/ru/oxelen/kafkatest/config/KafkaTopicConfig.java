@@ -5,7 +5,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
-import static ru.oxelen.kafkatest.config.Topics.*;
+import static ru.oxelen.kafkatest.config.Topics.ORDERS_CREATED;
+import static ru.oxelen.kafkatest.config.Topics.ORDERS_PROCESSED;
 
 @Configuration
 public class KafkaTopicConfig {

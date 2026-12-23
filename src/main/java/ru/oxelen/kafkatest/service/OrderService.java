@@ -1,6 +1,5 @@
 package ru.oxelen.kafkatest.service;
 
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.oxelen.kafkatest.dto.OrderEvent;
 import ru.oxelen.kafkatest.dto.OrderResult;
